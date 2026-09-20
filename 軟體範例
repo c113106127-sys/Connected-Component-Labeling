@@ -22,10 +22,10 @@ analysis = cv2.connectedComponentsWithStats(threshold,
 (totalLabels, label_ids, values, centroid) = analysis
 
 # Initialize a new image to store 
-# all the output components
+# all the output components(建立陣列用來儲存前面照到的元件)
 output = np.zeros(gray_img.shape, dtype="uint8")
 
-# Loop through each component
+# Loop through each compone(用面積篩選物件)
 for i in range(1, totalLabels):
   
       # Area of the component
