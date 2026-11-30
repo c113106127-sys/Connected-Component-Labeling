@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G3",
+    "label": "Flatten",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "L0",
+      "nodeId": "Flatten"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "parentData": "uf_done",
+          "nodeId": "in1",
+          "data": "uf_done"
+        },
+        {
+          "nodeId": "in2",
+          "parentData": "fl_eq_table_rdata",
+          "data": "fl_eq_table_rdata"
+        }
+      ],
+      "outputs": [
+        {
+          "parentData": "flat_done",
+          "nodeId": "out1",
+          "data": "flat_done"
+        },
+        {
+          "nodeId": "out2",
+          "parentData": "fl_eq_table_wdata",
+          "data": "fl_eq_table_wdata"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in1",
+        "label": "Input · uf_done",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "uf_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out1",
+        "label": "Output · flat_done",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "flat_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "F1",
+        "label": "read t(i)",
+        "kind": "activity",
+        "F": "讀 t(i)",
+        "I": [
+          "fl_eq_table_rdata",
+          "uf_done"
+        ],
+        "O": [
+          "eq_table_addr_i"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 2
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "fl_eq_table_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_addr_i",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v1",
+        "label": "read t(t(i))",
+        "kind": "activity",
+        "F": "讀 t(t(i))",
+        "I": [
+          "eq_table_addr_i"
+        ],
+        "O": [
+          "eq_table_addr_ii"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 2
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "eq_table_addr_i",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_addr_ii",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "label": "Write Back",
+        "kind": "activity",
+        "F": "將t(t(i))寫回位址 i",
+        "I": [
+          "eq_table_addr_ii"
+        ],
+        "O": [
+          "fl_eq_table_wdata",
+          "flat_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 2
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "eq_table_addr_ii",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "fl_eq_table_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "flat_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "in2",
+        "label": "Input · fl_eq_table_rdata",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "fl_eq_table_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out2",
+        "label": "Output · fl_eq_table_wdata",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "fl_eq_table_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "target": "F1",
+        "payload": [
+          "uf_done"
+        ]
+      },
+      {
+        "id": "e3",
+        "source": "F1",
+        "target": "v1",
+        "payload": [
+          "eq_table_addr_i"
+        ],
+        "description": "eq_table_addr_i_a"
+      },
+      {
+        "id": "e4",
+        "source": "v1",
+        "target": "v2",
+        "payload": [
+          "eq_table_addr_ii"
+        ],
+        "description": "eq_table_addr_i_a"
+      },
+      {
+        "id": "e5",
+        "source": "v2",
+        "target": "out1",
+        "payload": [
+          "flat_done"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "in2",
+        "target": "F1",
+        "payload": [
+          "fl_eq_table_rdata"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e6",
+        "source": "v2",
+        "target": "out2",
+        "payload": [
+          "fl_eq_table_wdata"
+        ],
+        "description": "fl_eq_table_wdata_b"
+      }
+    ]
+  },
+  "positions": {
+    "in1": {
+      "x": 120,
+      "y": 288
+    },
+    "out1": {
+      "x": 769.501642003936,
+      "y": 274.0021802383673
+    },
+    "F1": {
+      "x": 308.790030862982,
+      "y": 368.3765105980908
+    },
+    "v1": {
+      "x": 461.03862616578414,
+      "y": 368.5105456327677
+    },
+    "v2": {
+      "x": 625.0446001465045,
+      "y": 375.99451597615433
+    },
+    "in2": {
+      "x": 114.63912917166732,
+      "y": 444.07218879031115
+    },
+    "out2": {
+      "x": 779.6418204255999,
+      "y": 427.5772807524383
+    }
+  }
+}

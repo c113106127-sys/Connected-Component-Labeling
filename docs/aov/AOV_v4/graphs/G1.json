@@ -1,0 +1,1255 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G1",
+    "label": "Pass1",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "L0",
+      "nodeId": "pass1"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "nodeId": "in4",
+          "parentData": "i_ena",
+          "data": "i_ena"
+        },
+        {
+          "parentData": "i_pix",
+          "nodeId": "in3",
+          "data": "i_pix"
+        }
+      ],
+      "outputs": [
+        {
+          "nodeId": "out4",
+          "parentData": "label_mem_waddr",
+          "data": "label_mem_waddr"
+        },
+        {
+          "nodeId": "out5",
+          "parentData": "label_mem_wdata",
+          "data": "label_mem_wdata"
+        },
+        {
+          "nodeId": "out1",
+          "parentData": "label_mem_we",
+          "data": "label_mem_we"
+        },
+        {
+          "nodeId": "out2",
+          "parentData": "eq_table_addr_a",
+          "data": "eq_table_addr_a"
+        },
+        {
+          "nodeId": "out3",
+          "parentData": "eq_table_wdata_a",
+          "data": "eq_table_wdata_a"
+        },
+        {
+          "nodeId": "out6",
+          "parentData": "eq_table_we_a",
+          "data": "eq_table_we_a"
+        },
+        {
+          "nodeId": "out7",
+          "parentData": "pair_waddr",
+          "data": "pair_waddr"
+        },
+        {
+          "nodeId": "out8",
+          "parentData": "pair_wdata",
+          "data": "pair_wdata"
+        },
+        {
+          "nodeId": "out9",
+          "parentData": "pair_we",
+          "data": "pair_we"
+        },
+        {
+          "nodeId": "out10",
+          "parentData": "pass1_done",
+          "data": "pass1_done"
+        },
+        {
+          "nodeId": "out11",
+          "parentData": "pair_cnt",
+          "data": "pair_cnt"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in3",
+        "label": "Input · i_pix",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_pix"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_pix",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "A",
+        "label": "Line Buffer",
+        "kind": "activity",
+        "F": "i_ena = 1 時開始。計數器：pix_addr（像素編號 0–307199）、h_ram_addr（行 0–639）、y（列 0–479）。每個 cycle，Node A 做 4 件事：\n1. 預先讀取下一個像素：pix_raddr = pix_addr + 1；lb_raddr = (h_ram_addr + 2) mod 640。用 mod，列尾才會先讀好下一列開頭的 u、ur。i_ena = 1 的那個 cycle 先讀像素 0。\n2. 移動視窗：lab_ul ← lab_u，lab_u ← lab_ur，lab_ur ← lb_rdata。\n3. 邊界：y = 0 時 ul、u、ur 送 0；h_ram_addr = 0 時 ul 送 0；h_ram_addr = 639 時 ur 送 0。只改送出的值，不改視窗內容。\n4. 計數：h_ram_addr 加 1，到 639 後回到 0，並把 y 加 1。pix_addr = 307199 時 pix_last = 1。",
+        "I": [
+          "i_ena",
+          "i_pix",
+          "lb_rdata"
+        ],
+        "O": [
+          "pix_raddr",
+          "lb_raddr",
+          "pix_i",
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "h_ram_addr",
+          "pix_addr",
+          "pix_last"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_raddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_raddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_i",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ul",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_u",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ur",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "in4",
+        "label": "Input · i_ena",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_ena"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "B",
+        "label": "Neighbor Label Check",
+        "kind": "activity",
+        "F": "Node B 給目前的像素一個暫時標籤 lab_out。背景 = 0，有效標籤 = 1–255。i_ena = 1 時 label_cnt 清成 0。\n左鄰標籤 buff_left = B 上一個 cycle 的 lab_out（回授，1 D）；h_ram_addr = 0 時 buff_left 當作 0。\n· pix_i = 0：lab_out = 0。\n· pix_i = 1，檢查左、左上、上、右上 4 個標籤：\n  - 4 個都是 0：給新標籤 label_cnt + 1，label_cnt 加 1，new_label_valid = 1。若 label_cnt 已是 255，改成設 label_ovf = 1，沿用 255。\n  - 不是 0 的標籤都相同：沿用這個標籤。\n  - 有 2 個不同的標籤：用較小的那個，merge_valid = 1，送出 (merge_big, merge_small)。\nh_ram_addr、pix_addr、pix_last 延遲 1 拍後送出，和 lab_out 對齊。",
+        "I": [
+          "i_ena",
+          "pix_i",
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "h_ram_addr",
+          "pix_addr",
+          "pix_last"
+        ],
+        "O": [
+          "lab_out",
+          "new_label_valid",
+          "merge_valid",
+          "merge_big",
+          "merge_small",
+          "h_ram_addr_d",
+          "pix_addr_d",
+          "pix_last_d",
+          "label_ovf"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_i",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ul",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_u",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ur",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_out",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "new_label_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_big",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_small",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr_d",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr_d",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last_d",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_ovf",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "C",
+        "label": "Label Store",
+        "kind": "activity",
+        "F": "Node C 把 lab_out 同時寫到 2 個記憶體。位址用 B 延遲過的 pix_addr_d、h_ram_addr_d，才會和 lab_out 對齊：\n· Label Memory（port B）：label_mem_waddr = pix_addr_d，label_mem_wdata = lab_out，label_mem_we = 1。\n· Line Buffer RAM：lb_waddr = h_ram_addr_d，lb_wdata = lab_out，lb_we = 1。Node A 在下一列會讀這個值。\n背景像素也寫入（寫 0）。",
+        "I": [
+          "lab_out",
+          "pix_addr_d",
+          "h_ram_addr_d"
+        ],
+        "O": [
+          "label_mem_waddr",
+          "label_mem_wdata",
+          "label_mem_we",
+          "lb_waddr",
+          "lb_wdata",
+          "lb_we"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lab_out",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_waddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_we",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_waddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_we",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "D",
+        "label": "Label Equivalence Relationship",
+        "kind": "activity",
+        "F": "i_ena = 1 時 pair_cnt 清成 0。Node D 寫入 2 個表：\n· new_label_valid = 1：在 Equivalence Table（port A）寫 t(lab_out) = lab_out，新標籤的父標籤是自己。\n· merge_valid = 1：把 (merge_big, merge_small) 寫進 Pair List 第 pair_cnt 格，pair_cnt 加 1。若這一對和上一對相同，不寫入。若 pair_cnt 已是 255，不寫入並設 pair_ovf = 1。\n· pix_last_d = 1：做完這個 cycle 的寫入，同時送出 pass1_done = 1（1 cycle 脈波）和 pair_cnt。",
+        "I": [
+          "i_ena",
+          "lab_out",
+          "new_label_valid",
+          "merge_valid",
+          "merge_big",
+          "merge_small",
+          "pix_last_d"
+        ],
+        "O": [
+          "eq_table_addr_a",
+          "eq_table_wdata_a",
+          "eq_table_we_a",
+          "pair_waddr",
+          "pair_wdata",
+          "pair_we",
+          "pair_cnt",
+          "pass1_done",
+          "pair_ovf"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_out",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "new_label_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_big",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_small",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_addr_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_wdata_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_we_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_waddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_we",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass1_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_ovf",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v8",
+        "label": "line buffer ram",
+        "kind": "memoryWrite",
+        "F": "line buffer ram",
+        "I": [
+          "lb_wdata"
+        ],
+        "O": [
+          "lb_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lb_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v9",
+        "label": "line buffer read",
+        "kind": "memoryRead",
+        "F": "line buffer read",
+        "I": [
+          "lb_wdata"
+        ],
+        "O": [
+          "lb_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lb_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "out4",
+        "label": "Output · label_mem_waddr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_waddr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out5",
+        "label": "Output · label_mem_wdata",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out1",
+        "label": "Output · label_mem_we",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_we"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out2",
+        "label": "Output · eq_table_addr_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_addr_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out3",
+        "label": "Output · eq_table_wdata_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_wdata_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out6",
+        "label": "Output · eq_table_we_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_we_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out7",
+        "label": "Output · pair_waddr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_waddr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out8",
+        "label": "Output · pair_wdata",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out9",
+        "label": "Output · pair_we",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_we"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out10",
+        "label": "Output · pass1_done",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pass1_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out11",
+        "label": "Output · pair_cnt",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_cnt"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e3",
+        "source": "in3",
+        "target": "A",
+        "payload": [
+          "lb_rdata"
+        ]
+      },
+      {
+        "id": "e4",
+        "source": "in4",
+        "target": "A",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e5",
+        "source": "A",
+        "target": "B",
+        "payload": [
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "x"
+        ]
+      },
+      {
+        "id": "e6",
+        "source": "B",
+        "target": "C",
+        "payload": [
+          "lab_out"
+        ]
+      },
+      {
+        "id": "e7",
+        "source": "B",
+        "target": "D",
+        "payload": [
+          "lab_out",
+          "merge_big",
+          "merge_small"
+        ]
+      },
+      {
+        "id": "e8",
+        "source": "C",
+        "target": "v8",
+        "payload": [
+          "lb_wdata"
+        ]
+      },
+      {
+        "id": "e12",
+        "source": "v9",
+        "target": "A",
+        "payload": [
+          "lb_rdata"
+        ]
+      },
+      {
+        "id": "e10",
+        "source": "C",
+        "target": "out5",
+        "payload": [
+          "label_mem_waddr"
+        ]
+      },
+      {
+        "id": "e14",
+        "source": "v8",
+        "target": "v9",
+        "payload": []
+      },
+      {
+        "id": "e1",
+        "source": "C",
+        "target": "out4",
+        "payload": [
+          "label_mem_waddr"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "C",
+        "target": "out1",
+        "payload": [
+          "label_mem_we"
+        ]
+      },
+      {
+        "id": "e9",
+        "source": "D",
+        "target": "out6",
+        "payload": [
+          "eq_table_we_a"
+        ]
+      },
+      {
+        "id": "e11",
+        "source": "D",
+        "target": "out2",
+        "payload": [
+          "eq_table_addr_a"
+        ]
+      },
+      {
+        "id": "e13",
+        "source": "D",
+        "target": "out3",
+        "payload": [
+          "eq_table_wdata_a"
+        ]
+      },
+      {
+        "id": "e15",
+        "source": "D",
+        "target": "out7",
+        "payload": [
+          "pair_waddr"
+        ]
+      },
+      {
+        "id": "e16",
+        "source": "D",
+        "target": "out8",
+        "payload": [
+          "pair_wdata"
+        ]
+      },
+      {
+        "id": "e17",
+        "source": "D",
+        "target": "out9",
+        "payload": [
+          "pair_we"
+        ]
+      },
+      {
+        "id": "e18",
+        "source": "D",
+        "target": "out11",
+        "payload": [
+          "pair_cnt"
+        ]
+      },
+      {
+        "id": "e19",
+        "source": "D",
+        "target": "out10",
+        "payload": [
+          "pass1_done"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "in3": {
+      "x": -89.31804113369186,
+      "y": 306.6974472175373
+    },
+    "in4": {
+      "x": -90.41484739394367,
+      "y": 424.3270327260718
+    },
+    "v5": {
+      "x": 738.4718385636909,
+      "y": -14.535276096706054
+    },
+    "v6": {
+      "x": 693.706968462915,
+      "y": 620.3120671767477
+    },
+    "v7": {
+      "x": 474.1626876454773,
+      "y": 627.4924480340211
+    },
+    "v8": {
+      "x": 562.6345567875426,
+      "y": 18.720893088023484
+    },
+    "v9": {
+      "x": 62.438430852433584,
+      "y": 15.352116899733963
+    },
+    "out4": {
+      "x": 829.7038808976607,
+      "y": 95.67497271862756
+    },
+    "A": {
+      "x": 70.00957040283024,
+      "y": 314.23271376944524
+    },
+    "B": {
+      "x": 307.87881197055685,
+      "y": 312.3884945017799
+    },
+    "C": {
+      "x": 559.5234483870961,
+      "y": 220.48576441987205
+    },
+    "D": {
+      "x": 559.1031795036362,
+      "y": 428.8102165255873
+    },
+    "out5": {
+      "x": 830.9384207184853,
+      "y": 218.6465767429943
+    },
+    "v1": {
+      "x": 702.8994107068113,
+      "y": 1195
+    },
+    "out3": {
+      "x": 709.7588339529619,
+      "y": 721.1651725231826
+    },
+    "out1": {
+      "x": 834.2649336212888,
+      "y": 341.37865197592714
+    },
+    "out2": {
+      "x": 710.8570123927074,
+      "y": 580.1841402530805
+    },
+    "out8": {
+      "x": 430.6404910154874,
+      "y": 595.5508208111239
+    },
+    "out7": {
+      "x": 556.8090214066654,
+      "y": 599.6918925267782
+    },
+    "out6": {
+      "x": 696.7814401268789,
+      "y": 366.4080438328446
+    },
+    "out11": {
+      "x": 963.3641600880264,
+      "y": 605.3138701726555
+    },
+    "out10": {
+      "x": 955.2272556454914,
+      "y": 478.72729041531784
+    },
+    "out9": {
+      "x": 312.899083484825,
+      "y": 598.4313304840168
+    }
+  }
+}

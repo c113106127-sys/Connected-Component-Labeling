@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aov-project/1.0",
+  "draft": true,
+  "rootGraphId": "L0",
+  "document": {
+    "schemaVersion": "aov/2.0",
+    "meta": {
+      "id": "untitled-aov",
+      "title": "Untitled AoV",
+      "defaultLevel": "L0",
+      "description": ""
+    },
+    "parameters": {},
+    "clockDomains": [],
+    "workload": {},
+    "dataObjects": [],
+    "refinements": [],
+    "transformations": [],
+    "states": [],
+    "operationCatalog": [],
+    "presentation": {
+      "positions": {},
+      "groups": []
+    },
+    "extensions": {}
+  },
+  "graphs": [
+    {
+      "id": "L0",
+      "file": "graphs/L0.json"
+    },
+    {
+      "id": "G1",
+      "file": "graphs/G1.json"
+    },
+    {
+      "id": "G2",
+      "file": "graphs/G2.json"
+    },
+    {
+      "id": "G3",
+      "file": "graphs/G3.json"
+    }
+  ]
+}

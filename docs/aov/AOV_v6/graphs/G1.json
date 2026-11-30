@@ -1,0 +1,963 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G1",
+    "label": "pass1",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "L0",
+      "nodeId": "pass1"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "parentData": "i_ena",
+          "nodeId": "in1",
+          "data": "i_ena"
+        },
+        {
+          "parentData": "i_pix",
+          "nodeId": "in2",
+          "data": "i_pix"
+        }
+      ],
+      "outputs": [
+        {
+          "parentData": "pass1_done",
+          "nodeId": "out10",
+          "data": "pass1_done"
+        },
+        {
+          "parentData": "pair_cnt",
+          "nodeId": "out11",
+          "data": "pair_cnt"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in1",
+        "label": "Input · i_ena",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_ena"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "in2",
+        "label": "Input · i_pix",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_pix"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out10",
+        "label": "Output · pass1_done",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pass1_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out11",
+        "label": "Output · pair_cnt",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_cnt"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "A",
+        "label": "Line Buffer",
+        "kind": "activity",
+        "F": "i_ena = 1 時開始。計數器：pix_addr（像素編號 0–307199）、h_ram_addr（行 0–639）、y（列 0–479）。每個 cycle，Node A 做 4 件事：\n1. 預先讀取下一個像素：pix_raddr = pix_addr + 1；lb_raddr = (h_ram_addr + 2) mod 640。用 mod，列尾才會先讀好下一列開頭的 u、ur。i_ena = 1 的那個 cycle 先讀像素 0。\n2. 移動視窗：lab_ul ← lab_u，lab_u ← lab_ur，lab_ur ← lb_rdata。\n3. 邊界：y = 0 時 ul、u、ur 送 0；h_ram_addr = 0 時 ul 送 0；h_ram_addr = 639 時 ur 送 0。只改送出的值，不改視窗內容。\n4. 計數：h_ram_addr 加 1，到 639 後回到 0，並把 y 加 1。pix_addr = 307199 時 pix_last = 1。",
+        "I": [
+          "i_ena",
+          "i_pix",
+          "lb_rdata"
+        ],
+        "O": [
+          "pix_i",
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "h_ram_addr",
+          "pix_addr",
+          "pix_last"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 2,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G6"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_i",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ul",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_u",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ur",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "label": "line buffer ram",
+        "kind": "memoryRead",
+        "F": "讀取line buffer ram",
+        "I": [],
+        "O": [
+          "lb_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lb_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "B",
+        "label": "Neighbor Label Check",
+        "kind": "activity",
+        "F": "Node B 給目前的像素一個暫時標籤 lab_out。背景 = 0，有效標籤 = 1–255。i_ena = 1 時 label_cnt 清成 0。\n左鄰標籤 buff_left = B 上一個 cycle 的 lab_out（回授，1 D）；h_ram_addr = 0 時 buff_left 當作 0。\n· pix_i = 0：lab_out = 0。\n· pix_i = 1：依序判斷（決策樹），符合一項就停：\n  1. lab_u ≠ 0：lab_out = lab_u。\n  2. lab_ur ≠ 0：x = lab_ul；lab_ul = 0 時 x = buff_left。x ≠ 0 且 x ≠ lab_ur 時，lab_out = 較小的那個，merge_valid = 1，送出 (merge_big, merge_small)；否則 lab_out = lab_ur。\n  3. lab_ul ≠ 0：lab_out = lab_ul。\n  4. buff_left ≠ 0：lab_out = buff_left。\n  5. 4 個都是 0：給新標籤 label_cnt + 1，label_cnt 加 1，new_label_valid = 1。若 label_cnt 已是 255，改成設 label_ovf = 1，沿用 255。\nh_ram_addr、pix_addr、pix_last 延遲 1 拍後送出，和 lab_out 對齊。",
+        "I": [
+          "i_ena",
+          "pix_i",
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "pix_last"
+        ],
+        "O": [
+          "lab_out",
+          "new_label_valid",
+          "merge_valid",
+          "merge_big",
+          "merge_small",
+          "pix_last_d",
+          "label_ovf"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_i",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ul",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_u",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ur",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_out",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "new_label_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_big",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_small",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last_d",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_ovf",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "C",
+        "label": "Label Store",
+        "kind": "activity",
+        "F": "Node C 把 lab_out 同時寫到 2 個記憶體。位址用 B 延遲過的 pix_addr_d、h_ram_addr_d，才會和 lab_out 對齊：\n· Label Memory（port B）：label_mem_waddr = pix_addr_d，label_mem_wdata = lab_out，label_mem_we = 1。\n· Line Buffer RAM：lb_waddr = h_ram_addr_d，lb_wdata = lab_out，lb_we = 1。Node A 在下一列會讀這個值。\n背景像素也寫入（寫 0）。",
+        "I": [
+          "lab_out",
+          "pix_addr_d",
+          "h_ram_addr_d",
+          "i_ena"
+        ],
+        "O": [
+          "p1_label_mem_wdata",
+          "lb_wdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lab_out",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p1_label_mem_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "label": "line buffer ram",
+        "kind": "memoryWrite",
+        "F": "寫入line buffer ram",
+        "I": [
+          "lb_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "lb_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "D",
+        "label": "Pair Record",
+        "kind": "activity",
+        "F": "i_ena = 1 時 pair_cnt 清成 0。Node D 寫入 2 個表：\n· new_label_valid = 1：在 Equivalence Table（port A）寫 t(lab_out) = lab_out，新標籤的父標籤是自己。\n· merge_valid = 1：把 (merge_big, merge_small) 寫進 Pair List 第 pair_cnt 格，pair_cnt 加 1。若這一對和上一對相同，不寫入。若 pair_cnt 已是 255，不寫入並設 pair_ovf = 1。\n· pix_last_d = 1：做完這個 cycle 的寫入，同時送出 pass1_done = 1（1 cycle 脈波）和 pair_cnt。",
+        "I": [
+          "i_ena",
+          "lab_out",
+          "new_label_valid",
+          "merge_valid",
+          "merge_big",
+          "merge_small",
+          "pix_last_d"
+        ],
+        "O": [
+          "p1_eq_table_wdata",
+          "pair_wdata",
+          "pair_cnt",
+          "pass1_done",
+          "pair_ovf"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_out",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "new_label_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_big",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "merge_small",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last_d",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p1_eq_table_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass1_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_ovf",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "p1_start",
+        "label": "p1_start",
+        "kind": "activity",
+        "F": "Describe operation",
+        "I": [],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "p1_end",
+        "label": "p1_end",
+        "kind": "activity",
+        "F": "Describe operation",
+        "I": [],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "v1",
+        "label": "p1_label_mem_wdata",
+        "kind": "memoryWrite",
+        "F": "寫入標籤圖",
+        "I": [
+          "p1_label_mem_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p1_label_mem_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "label": "pair_wdata",
+        "kind": "memoryWrite",
+        "F": "寫入等價對",
+        "I": [
+          "pair_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pair_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "label": "p1_eq_table_wdata",
+        "kind": "memoryWrite",
+        "F": "寫入等價表",
+        "I": [
+          "p1_eq_table_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p1_eq_table_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e14",
+        "source": "v2",
+        "target": "A",
+        "payload": [
+          "lb_rdata"
+        ],
+        "description": "A node讀取line buffer ram"
+      },
+      {
+        "id": "e15",
+        "source": "A",
+        "target": "B",
+        "payload": [
+          "pix_i",
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "h_ram_addr",
+          "pix_addr",
+          "pix_last"
+        ]
+      },
+      {
+        "id": "e16",
+        "source": "in1",
+        "target": "A",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e17",
+        "source": "in2",
+        "target": "A",
+        "payload": [
+          "i_pix"
+        ]
+      },
+      {
+        "id": "e18",
+        "source": "B",
+        "target": "C",
+        "payload": [
+          "lab_out",
+          "h_ram_addr_d",
+          "pix_addr_d"
+        ]
+      },
+      {
+        "id": "e19",
+        "source": "C",
+        "target": "v3",
+        "payload": [
+          "lb_wdata"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e20",
+        "source": "B",
+        "target": "D",
+        "payload": [
+          "lab_out",
+          "new_label_valid",
+          "merge_valid",
+          "merge_big",
+          "merge_small",
+          "pix_last_d"
+        ]
+      },
+      {
+        "id": "e30",
+        "source": "D",
+        "target": "out10",
+        "payload": [
+          "pass1_done"
+        ]
+      },
+      {
+        "id": "e31",
+        "source": "D",
+        "target": "out11",
+        "payload": [
+          "pair_cnt"
+        ]
+      },
+      {
+        "id": "e4",
+        "source": "in1",
+        "target": "B",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e5",
+        "source": "in1",
+        "target": "C",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e6",
+        "source": "in1",
+        "target": "D",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e1",
+        "source": "C",
+        "target": "v1",
+        "payload": [
+          "p1_label_mem_wdata"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "D",
+        "target": "v4",
+        "payload": [
+          "pair_wdata"
+        ]
+      },
+      {
+        "id": "e3",
+        "source": "D",
+        "target": "v5",
+        "payload": [
+          "p1_eq_table_wdata"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "in1": {
+      "x": -484.1488049759272,
+      "y": 377.87339318397306
+    },
+    "in2": {
+      "x": -479.50746551437334,
+      "y": 515.6352085599502
+    },
+    "out10": {
+      "x": 206.7512988348654,
+      "y": 745.4433355337612
+    },
+    "out11": {
+      "x": 211.06191417152297,
+      "y": 857.6221979901899
+    },
+    "A": {
+      "x": -291.4884556148145,
+      "y": 381.03244257482794
+    },
+    "v2": {
+      "x": -478.1521308881743,
+      "y": 252.23951178675827
+    },
+    "B": {
+      "x": -140.28644148967564,
+      "y": 378.5603552705325
+    },
+    "C": {
+      "x": 31.92188812041094,
+      "y": 257.92754910941903
+    },
+    "v3": {
+      "x": 210.00380288617814,
+      "y": 201.33946349094487
+    },
+    "D": {
+      "x": 32.67771630032105,
+      "y": 504.73244849941995
+    },
+    "pa1sta": {
+      "x": -692.1783471397536,
+      "y": 365.25783700217426
+    },
+    "p1_start": {
+      "x": -634.1782001665167,
+      "y": 376.0366915959266
+    },
+    "p1_end": {
+      "x": 390.60926129023164,
+      "y": 388.5422630640461
+    },
+    "v1": {
+      "x": 206.18644319519754,
+      "y": 326.83852612465125
+    },
+    "v4": {
+      "x": 206.90941439106172,
+      "y": 506.0646658373508
+    },
+    "v5": {
+      "x": 211.22269322329203,
+      "y": 617.9327049158769
+    }
+  }
+}

@@ -1,0 +1,718 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G6",
+    "label": "Line Buffer",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "G1",
+      "nodeId": "A"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "parentData": "i_ena",
+          "nodeId": "in1",
+          "data": "i_ena"
+        },
+        {
+          "parentData": "i_pix",
+          "nodeId": "in2",
+          "data": "i_pix"
+        },
+        {
+          "parentData": "lb_rdata",
+          "nodeId": "in3",
+          "data": "lb_rdata"
+        }
+      ],
+      "outputs": [
+        {
+          "parentData": "pix_i",
+          "nodeId": "out3",
+          "data": "pix_i"
+        },
+        {
+          "parentData": "lab_ul",
+          "nodeId": "out4",
+          "data": "lab_ul"
+        },
+        {
+          "parentData": "lab_u",
+          "nodeId": "out5",
+          "data": "lab_u"
+        },
+        {
+          "parentData": "lab_ur",
+          "nodeId": "out6",
+          "data": "lab_ur"
+        },
+        {
+          "parentData": "h_ram_addr",
+          "nodeId": "out7",
+          "data": "h_ram_addr"
+        },
+        {
+          "parentData": "pix_addr",
+          "nodeId": "out8",
+          "data": "pix_addr"
+        },
+        {
+          "parentData": "pix_last",
+          "nodeId": "out9",
+          "data": "pix_last"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in1",
+        "label": "Input · i_ena",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_ena"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in2",
+        "label": "Input · i_pix",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "i_pix"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in3",
+        "label": "Input · lb_rdata",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "lb_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out3",
+        "label": "Output · pix_i",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pix_i"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out4",
+        "label": "Output · lab_ul",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "lab_ul"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out5",
+        "label": "Output · lab_u",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "lab_u"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out6",
+        "label": "Output · lab_ur",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "lab_ur"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out7",
+        "label": "Output · h_ram_addr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "h_ram_addr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out8",
+        "label": "Output · pix_addr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pix_addr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out9",
+        "label": "Output · pix_last",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pix_last"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "a1",
+        "label": "Pixel Read",
+        "kind": "activity",
+        "F": "讀像素（讀 Image Memory、Line Buffer）",
+        "I": [
+          "i_ena",
+          "i_pix",
+          "lb_rdata"
+        ],
+        "O": [
+          "a1_pix",
+          "a1_lab",
+          "a1_valid",
+          "a1_addr",
+          "a1_h",
+          "a1_y",
+          "a1_last"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lb_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_pix",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_lab",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_h",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_y",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_last",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "a2",
+        "label": "Window Shift",
+        "kind": "activity",
+        "F": "移動視窗：lab_ul ← lab_u，lab_u ← lab_ur，lab_ur ← lb_rdata。",
+        "I": [
+          "a1_pix",
+          "a1_lab",
+          "a1_valid",
+          "a1_addr",
+          "a1_h",
+          "a1_y",
+          "a1_last"
+        ],
+        "O": [
+          "lab_ul",
+          "lab_u",
+          "lab_ur",
+          "pix_i",
+          "pix_valid",
+          "pix_addr",
+          "h_ram_addr",
+          "pix_last"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "a1_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_lab",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_addr",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_h",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_y",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "a1_last",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ul",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_u",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "lab_ur",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_i",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "h_ram_addr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pix_last",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "target": "a1",
+        "payload": [
+          "i_ena"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "in2",
+        "target": "a1",
+        "payload": [
+          "i_pix"
+        ]
+      },
+      {
+        "id": "e3",
+        "source": "in3",
+        "target": "a1",
+        "payload": [
+          "lb_rdata"
+        ]
+      },
+      {
+        "id": "e4",
+        "source": "a1",
+        "target": "a2",
+        "payload": [
+          "a1_pix",
+          "a1_lab",
+          "a1_valid",
+          "a1_addr",
+          "a1_h",
+          "a1_y",
+          "a1_last"
+        ]
+      },
+      {
+        "id": "e5",
+        "source": "a2",
+        "target": "out3",
+        "payload": [
+          "pix_i"
+        ]
+      },
+      {
+        "id": "e6",
+        "source": "a2",
+        "target": "out4",
+        "payload": [
+          "lab_ul"
+        ]
+      },
+      {
+        "id": "e7",
+        "source": "a2",
+        "target": "out5",
+        "payload": [
+          "lab_u"
+        ]
+      },
+      {
+        "id": "e8",
+        "source": "a2",
+        "target": "out6",
+        "payload": [
+          "lab_ur"
+        ]
+      },
+      {
+        "id": "e9",
+        "source": "a2",
+        "target": "out7",
+        "payload": [
+          "h_ram_addr"
+        ]
+      },
+      {
+        "id": "e10",
+        "source": "a2",
+        "target": "out9",
+        "payload": [
+          "pix_last"
+        ]
+      },
+      {
+        "id": "e11",
+        "source": "a2",
+        "target": "out8",
+        "payload": [
+          "pix_addr"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "in1": {
+      "x": 120,
+      "y": 200
+    },
+    "in2": {
+      "x": 120,
+      "y": 375
+    },
+    "in3": {
+      "x": 120,
+      "y": 550
+    },
+    "out3": {
+      "x": 620,
+      "y": 25
+    },
+    "out4": {
+      "x": 620,
+      "y": 200
+    },
+    "out5": {
+      "x": 620,
+      "y": 375
+    },
+    "out6": {
+      "x": 620,
+      "y": 550
+    },
+    "out7": {
+      "x": 620,
+      "y": 725
+    },
+    "out8": {
+      "x": 788.1408470704482,
+      "y": 272.6358872614047
+    },
+    "out9": {
+      "x": 786.3327712167361,
+      "y": 67.96323482046016
+    },
+    "a1": {
+      "x": 287.8371338203692,
+      "y": 373.6620293464031
+    },
+    "a2": {
+      "x": 447.09320041358484,
+      "y": 374.78216375788924
+    }
+  }
+}

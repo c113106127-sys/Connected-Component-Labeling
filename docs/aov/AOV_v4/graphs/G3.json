@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G3",
+    "label": "Pass2",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "L0",
+      "nodeId": "Pass2"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "parentData": "flat_done",
+          "nodeId": "in2",
+          "data": "flat_done"
+        },
+        {
+          "parentData": "label_mem_rdata",
+          "nodeId": "in1",
+          "data": "label_mem_rdata"
+        },
+        {
+          "nodeId": "in3",
+          "parentData": "eq_table_rdata_a",
+          "data": "eq_table_rdata_a"
+        }
+      ],
+      "outputs": [
+        {
+          "parentData": "label_mem_raddr",
+          "nodeId": "out1",
+          "data": "label_mem_raddr"
+        },
+        {
+          "nodeId": "out2",
+          "parentData": "eq_table_addr_a",
+          "data": "eq_table_addr_a"
+        },
+        {
+          "nodeId": "out3",
+          "parentData": "label_mem_waddr",
+          "data": "label_mem_waddr"
+        },
+        {
+          "nodeId": "out4",
+          "parentData": "label_mem_wdata",
+          "data": "label_mem_wdata"
+        },
+        {
+          "nodeId": "out5",
+          "parentData": "label_mem_we",
+          "data": "label_mem_we"
+        },
+        {
+          "nodeId": "out6",
+          "parentData": "pass2_done",
+          "data": "pass2_done"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in1",
+        "label": "Input · label_mem_rdata",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "label_mem_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in2",
+        "label": "Input · flat_done",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "flat_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out1",
+        "label": "Output · label_mem_raddr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_raddr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "G",
+        "label": "Final Label Lookup",
+        "kind": "activity",
+        "F": "flat_done = 1 時開始。每個 cycle 送出 label_mem_raddr = n（0 到 307199），下一個 cycle 收到暫時標籤 label_mem_rdata：\n· 若為 0（背景）：final_label = 0。\n· 否則以它當位址，用 port A 讀 Equivalence Table，再下一個 cycle 讀到的值就是 final_label。\n背景也一樣等 2 cycle，管線才會對齊。n 和最後一個像素的旗標也延遲 2 拍，當作 final_waddr、final_last 送給 H。",
+        "I": [
+          "flat_done",
+          "label_mem_rdata",
+          "eq_table_rdata_a"
+        ],
+        "O": [
+          "label_mem_raddr",
+          "eq_table_addr_a",
+          "final_label",
+          "final_waddr",
+          "final_last"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "flat_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_rdata_a",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_raddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_addr_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "final_label",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "final_waddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "final_last",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "H",
+        "label": "Final Label Write",
+        "kind": "activity",
+        "F": "Node H 用 Label Memory 的 port B，把 final_label 寫回同一個位址：label_mem_waddr = final_waddr，label_mem_wdata = final_label，label_mem_we = 1。\nfinal_last = 1 時同時送出 pass2_done（1 cycle 脈波）。\nG 讀第 n 格的同時 H 寫前面的格子，所以 Label Memory 要用 dual-port。",
+        "I": [
+          "final_label",
+          "final_waddr",
+          "final_last"
+        ],
+        "O": [
+          "label_mem_waddr",
+          "label_mem_wdata",
+          "label_mem_we",
+          "pass2_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "final_label",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "final_waddr",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "final_last",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_waddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "label_mem_we",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass2_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "out2",
+        "label": "Output · eq_table_addr_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_addr_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in3",
+        "label": "Input · eq_table_rdata_a",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "eq_table_rdata_a"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out3",
+        "label": "Output · label_mem_waddr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_waddr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out4",
+        "label": "Output · label_mem_wdata",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out5",
+        "label": "Output · label_mem_we",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "label_mem_we"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out6",
+        "label": "Output · pass2_done",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pass2_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "target": "G",
+        "payload": [
+          "label_mem_rdata"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "in2",
+        "target": "G",
+        "payload": []
+      },
+      {
+        "id": "e4",
+        "source": "G",
+        "target": "H",
+        "payload": [
+          "final_label_wdata",
+          "final_label_waddr"
+        ]
+      },
+      {
+        "id": "e6",
+        "source": "H",
+        "target": "out1",
+        "payload": []
+      },
+      {
+        "id": "e5",
+        "source": "H",
+        "target": "out2",
+        "payload": []
+      },
+      {
+        "id": "e3",
+        "source": "H",
+        "target": "out4",
+        "payload": [
+          "label_mem_wdata"
+        ]
+      },
+      {
+        "id": "e7",
+        "source": "H",
+        "target": "out5",
+        "payload": [
+          "label_mem_we"
+        ]
+      },
+      {
+        "id": "e8",
+        "source": "in3",
+        "target": "G",
+        "payload": [
+          "eq_table_rdata_a"
+        ]
+      },
+      {
+        "id": "e9",
+        "source": "H",
+        "target": "out3",
+        "payload": [
+          "label_mem_waddr"
+        ]
+      },
+      {
+        "id": "e10",
+        "source": "H",
+        "target": "out6",
+        "payload": [
+          "pass2_done"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "in1": {
+      "x": 115.55896718851471,
+      "y": 2.3187473861078995
+    },
+    "in2": {
+      "x": 113.30169446455791,
+      "y": 128.31844810929573
+    },
+    "out1": {
+      "x": 739.2940335334528,
+      "y": -0.5444282137738483
+    },
+    "v3": {
+      "x": 653.564045171775,
+      "y": -39.35012571059288
+    },
+    "out2": {
+      "x": 735.6766477742099,
+      "y": 134.44286199945728
+    },
+    "G": {
+      "x": 337.26353931789697,
+      "y": 121.73847214294312
+    },
+    "H": {
+      "x": 560.8460755764715,
+      "y": 114.86129954048025
+    },
+    "in3": {
+      "x": 108.17337452722138,
+      "y": 265.6184933393499
+    },
+    "out6": {
+      "x": 736.3977004040086,
+      "y": 377.2987532072404
+    },
+    "out5": {
+      "x": 733.2653368484721,
+      "y": -123.23758423883618
+    },
+    "out4": {
+      "x": 732.686709924749,
+      "y": -244.54102103221237
+    },
+    "out3": {
+      "x": 740.8069474970305,
+      "y": 251.57277442700084
+    }
+  }
+}

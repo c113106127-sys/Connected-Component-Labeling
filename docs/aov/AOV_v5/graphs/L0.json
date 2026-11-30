@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "L0",
+    "label": "L0",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": null,
+    "boundary": {
+      "inputs": [],
+      "outputs": []
+    },
+    "nodes": [
+      {
+        "id": "start",
+        "label": "Image Memory",
+        "kind": "memoryRead",
+        "F": "讀取圖像記憶體",
+        "I": [],
+        "O": [
+          "i_pix"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_pix",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "end",
+        "label": "End",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pass2_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pass2_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "pass1",
+        "label": "pass1",
+        "kind": "activity",
+        "F": "內部節點 A、B、C、D。i_ena = 1 時開始，第一次掃描 640×480 二值影像（8 連通），給每個前景像素一個暫時標籤（1–255，背景 = 0），並把等價對寫進 Pair List。\n掃完最後一個像素時，送出 pass1_done 和 pair_cnt。",
+        "I": [
+          "i_ena",
+          "i_pix"
+        ],
+        "O": [
+          "pass1_done",
+          "pair_cnt",
+          "p1_eq_table_wdata",
+          "p1_label_mem_wdata",
+          "pair_wdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 307203,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G1"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass1_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p1_eq_table_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p1_label_mem_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "Union-Find",
+        "label": "Union-Find",
+        "kind": "activity",
+        "F": "內部節點 E1–E4。pass1_done = 1 時開始，固定處理 255 對（k = 0 到 254，即 256 − 1 個背景），不管實際有幾對。每一對固定 257 cycle：\n1. 讀出 (pair_x, pair_y)。（E1，1 cycle）\n2. 同時找出兩者的根（E2 用 port A，E3 用 port B，固定 255 cycle）。\n3. 若 k < pair_cnt 而且兩個根不同，寫入 t(大的根) = 小的根。（E4，1 cycle）\nk ≥ pair_cnt 的格子是上一張圖的舊資料，照常跑完時間但不寫入。做完 255 對送出 uf_done。",
+        "I": [
+          "pass1_done",
+          "pair_cnt",
+          "pair_rdata",
+          "uf_eq_table_rdata"
+        ],
+        "O": [
+          "uf_done",
+          "uf_eq_table_wdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 65535,
+          "initiationInterval": 257
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G2"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pass1_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_eq_table_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_eq_table_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v1",
+        "label": "Label Memory",
+        "kind": "memoryWrite",
+        "F": "寫入標籤圖",
+        "I": [
+          "p1_label_mem_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p1_label_mem_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v2",
+        "label": "Pair List",
+        "kind": "memoryWrite",
+        "F": "寫入等價對",
+        "I": [
+          "pair_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pair_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v3",
+        "label": "Equivalence Label",
+        "kind": "memoryWrite",
+        "F": "寫入等價表",
+        "I": [
+          "p1_eq_table_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p1_eq_table_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v4",
+        "label": "Pair List",
+        "kind": "memoryRead",
+        "F": "讀取等價對",
+        "I": [],
+        "O": [
+          "pair_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pair_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v5",
+        "label": "Equivalence Label",
+        "kind": "memoryRead",
+        "F": "讀取等價表",
+        "I": [],
+        "O": [
+          "uf_eq_table_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "uf_eq_table_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v6",
+        "label": "Equivalence Label",
+        "kind": "memoryWrite",
+        "F": "寫入等價表",
+        "I": [
+          "uf_eq_table_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "uf_eq_table_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "Flatten",
+        "label": "Flatten",
+        "kind": "activity",
+        "F": "uf_done = 1 時開始，把等價表每一格改成存放根標籤。位址 i 從 1 到 255，每一格：用 port A 讀出 t(i)，再讀出 t(t(i))，然後用 port B 把 t(t(i)) 寫回位址 i。每格 2 cycle，做完 i = 255 時送出 flat_done。\n因為每個標籤都指向不比自己大的標籤，而且從小位址往大位址做，所以 t(t(i)) 一定是根。",
+        "I": [
+          "uf_done",
+          "fl_eq_table_rdata"
+        ],
+        "O": [
+          "flat_done",
+          "fl_eq_table_wdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 511,
+          "initiationInterval": 2
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G3"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "uf_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "fl_eq_table_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "flat_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "fl_eq_table_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v7",
+        "label": "Equivalence Label",
+        "kind": "memoryRead",
+        "F": "讀取等價表",
+        "I": [],
+        "O": [
+          "fl_eq_table_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "fl_eq_table_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v8",
+        "label": "Equivalence Label",
+        "kind": "memoryWrite",
+        "F": "寫入等價表",
+        "I": [
+          "fl_eq_table_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "fl_eq_table_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "pass2",
+        "label": "Pass2",
+        "kind": "activity",
+        "F": "內部節點 G、H。flat_done = 1 時開始，第二次掃描 Label Memory，把每個暫時標籤換成最終標籤，寫回同一個位址（原地寫回）。\n最後一個像素寫完時，送出 pass2_done。",
+        "I": [
+          "flat_done",
+          "p2_label_mem_rdata",
+          "p2_eq_table_rdata"
+        ],
+        "O": [
+          "pass2_done",
+          "p2_label_mem_wdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 307202,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G4"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "flat_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p2_label_mem_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p2_eq_table_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass2_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "p2_label_mem_wdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v10",
+        "label": "Equivalence Label",
+        "kind": "memoryRead",
+        "F": "讀取等價表",
+        "I": [],
+        "O": [
+          "p2_eq_table_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p2_eq_table_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v11",
+        "label": "Label Memory",
+        "kind": "memoryRead",
+        "F": "讀取標籤圖",
+        "I": [],
+        "O": [
+          "p2_label_mem_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p2_label_mem_rdata",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v12",
+        "label": "Label Memory",
+        "kind": "memoryWrite",
+        "F": "寫入標籤圖",
+        "I": [
+          "p2_label_mem_wdata"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": 0,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "p2_label_mem_wdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "v13",
+        "label": "i_ena",
+        "kind": "source",
+        "F": "Describe operation",
+        "I": [],
+        "O": [
+          "i_ena"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "start",
+        "target": "pass1",
+        "payload": [
+          "i_pix"
+        ],
+        "description": "讀取圖像記憶體"
+      },
+      {
+        "id": "e2",
+        "source": "pass1",
+        "target": "v1",
+        "payload": [
+          "p1_label_mem_wdata"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e3",
+        "source": "pass1",
+        "target": "v2",
+        "payload": [
+          "pair_wdata"
+        ]
+      },
+      {
+        "id": "e4",
+        "source": "pass1",
+        "target": "v3",
+        "payload": [
+          "p1_eq_table_wdata"
+        ],
+        "description": "eq_table_wdata_a"
+      },
+      {
+        "id": "e5",
+        "source": "pass1",
+        "target": "Union-Find",
+        "payload": [
+          "pass1_done",
+          "pair_cnt"
+        ],
+        "description": "使用eq_table_wdata_a埠"
+      },
+      {
+        "id": "e6",
+        "source": "v4",
+        "target": "Union-Find",
+        "payload": [
+          "pair_rdata"
+        ]
+      },
+      {
+        "id": "e7",
+        "source": "v5",
+        "target": "Union-Find",
+        "payload": [
+          "uf_eq_table_rdata"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e8",
+        "source": "Union-Find",
+        "target": "v6",
+        "payload": [
+          "uf_eq_table_wdata"
+        ],
+        "description": "eq_table_wdata_a"
+      },
+      {
+        "id": "e9",
+        "source": "v7",
+        "target": "Flatten",
+        "payload": [
+          "fl_eq_table_rdata"
+        ],
+        "description": "eq_table_rdata_a"
+      },
+      {
+        "id": "e10",
+        "source": "Flatten",
+        "target": "v8",
+        "payload": [
+          "fl_eq_table_wdata"
+        ],
+        "description": "eq_table_wdata_b"
+      },
+      {
+        "id": "e11",
+        "source": "Flatten",
+        "target": "pass2",
+        "payload": [
+          "flat_done"
+        ],
+        "description": "eq_table_rdata_a"
+      },
+      {
+        "id": "e12",
+        "source": "pass2",
+        "target": "end",
+        "payload": [
+          "pass2_done"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e13",
+        "source": "v10",
+        "target": "pass2",
+        "payload": [
+          "p2_eq_table_rdata"
+        ],
+        "description": "eq_table_rdata_a"
+      },
+      {
+        "id": "e14",
+        "source": "Union-Find",
+        "target": "Flatten",
+        "payload": [
+          "uf_done"
+        ]
+      },
+      {
+        "id": "e15",
+        "source": "v11",
+        "target": "pass2",
+        "payload": [
+          "p2_label_mem_rdata"
+        ],
+        "description": ""
+      },
+      {
+        "id": "e16",
+        "source": "pass2",
+        "target": "v12",
+        "payload": [
+          "p2_label_mem_wdata"
+        ]
+      },
+      {
+        "id": "e17",
+        "source": "v13",
+        "target": "pass1",
+        "payload": [
+          "i_ena"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "start": {
+      "x": -114.5795969851718,
+      "y": 133.57156705477016
+    },
+    "pass1": {
+      "x": 76.06536921340216,
+      "y": 145.9268024762302
+    },
+    "end": {
+      "x": 967.2056637787326,
+      "y": 131.81408360731922
+    },
+    "Union-Find": {
+      "x": 289.68146078232013,
+      "y": 140.13057103832892
+    },
+    "v1": {
+      "x": 94.48213096559971,
+      "y": -209.11228287919076
+    },
+    "v2": {
+      "x": 148.40842641802666,
+      "y": -99.98327214066757
+    },
+    "v3": {
+      "x": 77.71236845006004,
+      "y": 365.11161036467286
+    },
+    "v4": {
+      "x": 287.0603242229464,
+      "y": -57.887141233886716
+    },
+    "v5": {
+      "x": 281.68235462461047,
+      "y": 350.0591935165768
+    },
+    "v6": {
+      "x": 404.1359511464789,
+      "y": 356.165338118006
+    },
+    "Flatten": {
+      "x": 532.4367083349549,
+      "y": 136.7879816955129
+    },
+    "v7": {
+      "x": 527.0527885952994,
+      "y": 357.4249891911558
+    },
+    "v8": {
+      "x": 534.0167509946007,
+      "y": -51.8156869992285
+    },
+    "v10": {
+      "x": 746.2696783390721,
+      "y": -53.67029247450462
+    },
+    "v11": {
+      "x": 957.2728376728546,
+      "y": -185.24466932476585
+    },
+    "v12": {
+      "x": 967.4853638354218,
+      "y": -16.941924626751494
+    },
+    "v13": {
+      "x": -109.48792332352706,
+      "y": -15.794900058115196
+    },
+    "pass2": {
+      "x": 745.6038010922098,
+      "y": 135.9309456170936
+    }
+  }
+}

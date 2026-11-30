@@ -1,0 +1,546 @@
+{
+  "schemaVersion": "aov-project/1.0",
+  "draft": true,
+  "rootGraphId": "L0",
+  "document": {
+    "schemaVersion": "aov/2.0",
+    "meta": {
+      "id": "untitled-aov",
+      "title": "Untitled AoV",
+      "defaultLevel": "L0",
+      "description": ""
+    },
+    "parameters": {},
+    "clockDomains": [
+      {
+        "id": "i_clk",
+        "frequencyHz": 100000000
+      }
+    ],
+    "workload": {},
+    "dataObjects": [
+      {
+        "id": "i_ena",
+        "name": "i_ena",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "i_pix",
+        "name": "i_pix",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "p2_label_mem_wdata",
+        "name": "p2_label_mem_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pass2_done",
+        "name": "pass2_done",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pass1_done",
+        "name": "pass1_done",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "uf_done",
+        "name": "uf_done",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "flat_done",
+        "name": "flat_done",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pair_cnt",
+        "name": "pair_cnt",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "p1_eq_table_wdata",
+        "name": "p1_eq_table_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pair_wdata",
+        "name": "pair_wdata",
+        "type": "unsigned",
+        "width": 16,
+        "shape": []
+      },
+      {
+        "id": "pair_rdata",
+        "name": "pair_rdata",
+        "type": "unsigned",
+        "width": 16,
+        "shape": []
+      },
+      {
+        "id": "p1_eq_table_rdata",
+        "name": "p1_eq_table_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lb_rdata",
+        "name": "lb_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lb_wdata",
+        "name": "lb_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pair_x",
+        "name": "pair_x",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pair_y",
+        "name": "pair_y",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "root_x",
+        "name": "root_x",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "root_y",
+        "name": "root_y",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lab_ul",
+        "name": "lab_ul",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lab_u",
+        "name": "lab_u",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lab_ur",
+        "name": "lab_ur",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "buff_left",
+        "name": "buff_left",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lab_out",
+        "name": "lab_out",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "merge_big",
+        "name": "merge_big",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "merge_small",
+        "name": "merge_small",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "final_label",
+        "name": "final_label",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pix_i",
+        "name": "pix_i",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pix_last",
+        "name": "pix_last",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pix_last_d",
+        "name": "pix_last_d",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "new_label_valid",
+        "name": "new_label_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "merge_valid",
+        "name": "merge_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "label_ovf",
+        "name": "label_ovf",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pair_ovf",
+        "name": "pair_ovf",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pair_valid",
+        "name": "pair_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pair_en",
+        "name": "pair_en",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "root_x_valid",
+        "name": "root_x_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "root_y_valid",
+        "name": "root_y_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "final_last",
+        "name": "final_last",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pix_raddr",
+        "name": "pix_raddr",
+        "type": "unsigned",
+        "width": 19,
+        "shape": []
+      },
+      {
+        "id": "pix_addr_d",
+        "name": "pix_addr_d",
+        "type": "unsigned",
+        "width": 19,
+        "shape": []
+      },
+      {
+        "id": "h_ram_addr_d",
+        "name": "h_ram_addr_d",
+        "type": "unsigned",
+        "width": 10,
+        "shape": []
+      },
+      {
+        "id": "final_waddr",
+        "name": "final_waddr",
+        "type": "unsigned",
+        "width": 19,
+        "shape": []
+      },
+      {
+        "id": "h_ram_addr",
+        "name": "h_ram_addr",
+        "type": "unsigned",
+        "width": 10,
+        "shape": []
+      },
+      {
+        "id": "p2_label_mem_raddr",
+        "name": "p2_label_mem_raddr",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "eq_table_addr_i",
+        "name": "eq_table_addr_i",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "eq_table_addr_ii",
+        "name": "eq_table_addr_ii",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "eq_table_addr_a",
+        "name": "eq_table_addr_a",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "lb_raddr",
+        "name": "lb_raddr",
+        "type": "unsigned",
+        "width": 10,
+        "shape": []
+      },
+      {
+        "id": "d1",
+        "name": "d1",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pair_raddr",
+        "name": "pair_raddr",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "pix_addr",
+        "name": "pix_addr",
+        "type": "unsigned",
+        "width": 19,
+        "shape": []
+      },
+      {
+        "id": "uf_eq_table_wdata",
+        "name": "uf_eq_table_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "uf_eq_table_rdata",
+        "name": "uf_eq_table_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "fl_eq_table_wdata",
+        "name": "fl_eq_table_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "fl_eq_table_rdata",
+        "name": "fl_eq_table_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "p1_label_mem_wdata",
+        "name": "p1_label_mem_wdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "p2_label_mem_rdata",
+        "name": "p2_label_mem_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "p2_eq_table_rdata",
+        "name": "p2_eq_table_rdata",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "eq_table_addr_b",
+        "name": "eq_table_addr_b",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "uf_eq_table_rdata_a",
+        "name": "uf_eq_table_rdata_a",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_lab",
+        "name": "a1_lab",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_pix",
+        "name": "a1_pix",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_valid",
+        "name": "a1_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "a1_addr",
+        "name": "a1_addr",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_h",
+        "name": "a1_h",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_y",
+        "name": "a1_y",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      },
+      {
+        "id": "a1_last",
+        "name": "a1_last",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pix_valid",
+        "name": "pix_valid",
+        "type": "boolean",
+        "width": 1,
+        "shape": []
+      },
+      {
+        "id": "pair_data",
+        "name": "pair_data",
+        "type": "unsigned",
+        "width": 8,
+        "shape": []
+      }
+    ],
+    "refinements": [],
+    "transformations": [],
+    "states": [],
+    "operationCatalog": [],
+    "presentation": {
+      "positions": {},
+      "groups": []
+    },
+    "extensions": {}
+  },
+  "graphs": [
+    {
+      "id": "L0",
+      "file": "graphs/L0.json"
+    },
+    {
+      "id": "G1",
+      "file": "graphs/G1.json"
+    },
+    {
+      "id": "G2",
+      "file": "graphs/G2.json"
+    },
+    {
+      "id": "G3",
+      "file": "graphs/G3.json"
+    },
+    {
+      "id": "G4",
+      "file": "graphs/G4.json"
+    },
+    {
+      "id": "G5",
+      "file": "graphs/G5.json"
+    },
+    {
+      "id": "G6",
+      "file": "graphs/G6.json"
+    }
+  ]
+}

@@ -1,0 +1,826 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "G2",
+    "label": "Union-Find",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": {
+      "graphId": "L0",
+      "nodeId": "E"
+    },
+    "boundary": {
+      "inputs": [
+        {
+          "parentData": "pass1_done",
+          "nodeId": "in1",
+          "data": "pass1_done"
+        },
+        {
+          "nodeId": "in3",
+          "parentData": "pair_cnt",
+          "data": "pair_cnt"
+        },
+        {
+          "nodeId": "in2",
+          "parentData": "pair_rdata",
+          "data": "pair_rdata"
+        },
+        {
+          "nodeId": "in6",
+          "parentData": "eq_table_rdata_a",
+          "data": "eq_table_rdata_a"
+        },
+        {
+          "nodeId": "in4",
+          "parentData": "eq_table_rdata_b",
+          "data": "eq_table_rdata_b"
+        }
+      ],
+      "outputs": [
+        {
+          "parentData": "pair_raddr",
+          "nodeId": "out1",
+          "data": "pair_raddr"
+        },
+        {
+          "nodeId": "out2",
+          "parentData": "eq_table_addr_a",
+          "data": "eq_table_addr_a"
+        },
+        {
+          "nodeId": "out3",
+          "parentData": "eq_table_wdata_a",
+          "data": "eq_table_wdata_a"
+        },
+        {
+          "nodeId": "out4",
+          "parentData": "eq_table_we_a",
+          "data": "eq_table_we_a"
+        },
+        {
+          "nodeId": "out6",
+          "parentData": "uf_done",
+          "data": "uf_done"
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": "in1",
+        "label": "Input · pass1_done",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "pass1_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out1",
+        "label": "Output · pair_raddr",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pair_raddr"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "E1",
+        "label": "Read Pair",
+        "kind": "activity",
+        "F": "pass1_done = 1 時，k 清成 0 並開始。每一對固定 257 cycle（計數器 c = 0–256），不等其他節點的訊號：\nc = 0：送出 pair_raddr = k。\nc = 1：收到 pair_rdata，拆成 pair_x（高 8 bit）和 pair_y（低 8 bit），送出 pair_valid = 1（1 cycle 脈波），並設 pair_en = (k < pair_cnt)。\nc = 256 之後 k 加 1。k = 254 這一對做完時送出 uf_done（1 cycle 脈波）。",
+        "I": [
+          "pass1_done",
+          "pair_cnt",
+          "pair_rdata"
+        ],
+        "O": [
+          "pair_raddr",
+          "pair_x",
+          "pair_y",
+          "pair_valid",
+          "pair_en",
+          "uf_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pass1_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_rdata",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_raddr",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_x",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_y",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_en",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "E2",
+        "label": "Find Root X",
+        "kind": "activity",
+        "F": "pair_valid = 1 時，r ← pair_x，用 Equivalence Table 的 port A 固定查 255 次：每個 cycle 送出 eq_table_addr_a = r，下一個 cycle 把 r 換成讀到的 t(r)。\n找到根之後 t(r) = r，再查也不會變，所以不用提早停。最長的鏈只有 254 步，第 255 次的 r 一定是根。這時送出 root_x 和 root_x_valid = 1，固定在 pair_valid 之後 255 cycle。",
+        "I": [
+          "pair_x",
+          "pair_valid",
+          "eq_table_rdata_a"
+        ],
+        "O": [
+          "root_x",
+          "root_x_valid"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 255,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pair_x",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_rdata_a",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_x",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_x_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "E3",
+        "label": "Find Root Y",
+        "kind": "activity",
+        "F": "pair_valid = 1 時，r ← pair_y，用 Equivalence Table 的 port B 固定查 255 次：每個 cycle 送出 eq_table_addr_b = r，下一個 cycle 把 r 換成讀到的 t(r)。\n第 255 次的 r 一定是根，這時送出 root_y 和 root_y_valid = 1，和 E2 在同一個 cycle。",
+        "I": [
+          "pair_y",
+          "pair_valid",
+          "eq_table_rdata_b"
+        ],
+        "O": [
+          "root_y",
+          "root_y_valid"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 255,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pair_y",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_rdata_b",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_y",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_y_valid",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "E4",
+        "label": "Union",
+        "kind": "activity",
+        "F": "root_x_valid = 1 時（和 root_y_valid 同一個 cycle）：若 pair_en = 1 而且 root_x ≠ root_y，用 port A 寫 t(大的根) = 小的根：eq_table_addr_a = 大的根，eq_table_wdata_a = 小的根，eq_table_we_a = 1；否則不寫。不論寫不寫都固定 1 cycle。\nport A 的位址查表時給 E2，寫入時給 E4。下一對 2 cycle 後才開始查表，會讀到這次寫入的值。",
+        "I": [
+          "root_x",
+          "root_x_valid",
+          "root_y",
+          "root_y_valid",
+          "pair_en"
+        ],
+        "O": [
+          "eq_table_addr_a",
+          "eq_table_wdata_a",
+          "eq_table_we_a"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 1,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "root_x",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_x_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_y",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "root_y_valid",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_en",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_addr_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_wdata_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "eq_table_we_a",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "in2",
+        "label": "Input · pair_rdata",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "pair_rdata"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in3",
+        "label": "Input · pair_cnt",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "pair_cnt"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out2",
+        "label": "Output · eq_table_addr_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_addr_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in6",
+        "label": "Input · eq_table_rdata_a",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "eq_table_rdata_a"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "in4",
+        "label": "Input · eq_table_rdata_b",
+        "kind": "source",
+        "F": "InputSource",
+        "I": [],
+        "O": [
+          "eq_table_rdata_b"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out3",
+        "label": "Output · eq_table_wdata_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_wdata_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out4",
+        "label": "Output · eq_table_we_a",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "eq_table_we_a"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      },
+      {
+        "id": "out6",
+        "label": "Output · uf_done",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "uf_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": []
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "in1",
+        "target": "E1",
+        "payload": []
+      },
+      {
+        "id": "e4",
+        "source": "E1",
+        "target": "E2",
+        "payload": [
+          "pair_x"
+        ]
+      },
+      {
+        "id": "e5",
+        "source": "E1",
+        "target": "E3",
+        "payload": [
+          "pair_y"
+        ]
+      },
+      {
+        "id": "e6",
+        "source": "E2",
+        "target": "E4",
+        "payload": [
+          "root_x"
+        ]
+      },
+      {
+        "id": "e7",
+        "source": "E3",
+        "target": "E4",
+        "payload": [
+          "root_y"
+        ]
+      },
+      {
+        "id": "e8",
+        "source": "E4",
+        "target": "out1",
+        "payload": [
+          "eq_tabel_wdata"
+        ]
+      },
+      {
+        "id": "e2",
+        "source": "in2",
+        "target": "E1",
+        "payload": [
+          "pair_rdata"
+        ]
+      },
+      {
+        "id": "e3",
+        "source": "in3",
+        "target": "E1",
+        "payload": [
+          "pair_cnt"
+        ]
+      },
+      {
+        "id": "e9",
+        "source": "E1",
+        "target": "out6",
+        "payload": [
+          "uf_done"
+        ]
+      },
+      {
+        "id": "e10",
+        "source": "in6",
+        "target": "E2",
+        "payload": [
+          "eq_table_rdata_a"
+        ]
+      },
+      {
+        "id": "e11",
+        "source": "in4",
+        "target": "E3",
+        "payload": [
+          "eq_table_rdata_b"
+        ]
+      },
+      {
+        "id": "e12",
+        "source": "E4",
+        "target": "out4",
+        "payload": [
+          "eq_table_we_a"
+        ]
+      },
+      {
+        "id": "e13",
+        "source": "E4",
+        "target": "out3",
+        "payload": [
+          "eq_table_wdata_a"
+        ]
+      },
+      {
+        "id": "e14",
+        "source": "E4",
+        "target": "out2",
+        "payload": [
+          "eq_table_addr_a"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "in1": {
+      "x": 7.852425270155571,
+      "y": 376.2223029203082
+    },
+    "out1": {
+      "x": 916.2469941988344,
+      "y": 188.36542273804906
+    },
+    "E1": {
+      "x": 227.0877034102906,
+      "y": 264.7907544483996
+    },
+    "E2": {
+      "x": 472.7454721398086,
+      "y": 134.41816170640735
+    },
+    "E3": {
+      "x": 480.81919986675666,
+      "y": 393.71101352894163
+    },
+    "E4": {
+      "x": 700.057649866016,
+      "y": 258.9290768400281
+    },
+    "v1": {
+      "x": 321.6067870530334,
+      "y": 100.48680198555307
+    },
+    "v2": {
+      "x": 611.203839573355,
+      "y": 252.2030999785097
+    },
+    "v3": {
+      "x": 937.2078461014174,
+      "y": 97.82854695306523
+    },
+    "in2": {
+      "x": 9.434360835168672,
+      "y": 240.2471810788734
+    },
+    "in3": {
+      "x": 15.287803241751554,
+      "y": 115.13548038571162
+    },
+    "out2": {
+      "x": 925.6876077728347,
+      "y": 464.2908110401455
+    },
+    "in6": {
+      "x": 475.8535056403649,
+      "y": -42.630720244259834
+    },
+    "in4": {
+      "x": 484.14955384778676,
+      "y": 561.6992081627426
+    },
+    "out4": {
+      "x": 898.612255435845,
+      "y": 65.82662030500742
+    },
+    "out6": {
+      "x": 232.04680987300293,
+      "y": 83.31063609352842
+    },
+    "out3": {
+      "x": 907.7094070434689,
+      "y": 327.3052566551466
+    }
+  }
+}

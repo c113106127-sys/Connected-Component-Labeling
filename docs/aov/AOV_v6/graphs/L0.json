@@ -1,0 +1,437 @@
+{
+  "schemaVersion": "aov-graph/1.0",
+  "projectId": "untitled-aov",
+  "graph": {
+    "id": "L0",
+    "label": "L0",
+    "role": "baseline",
+    "graphKind": "hierarchical",
+    "parent": null,
+    "boundary": {
+      "inputs": [],
+      "outputs": []
+    },
+    "nodes": [
+      {
+        "id": "start_mem",
+        "label": "frame",
+        "kind": "memoryRead",
+        "F": "讀取圖像",
+        "I": [
+          "i_ena"
+        ],
+        "O": [
+          "i_pix"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": "i_clk",
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "end",
+        "label": "End",
+        "kind": "sink",
+        "F": "OutputSink",
+        "I": [
+          "pass2_done"
+        ],
+        "O": [],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "notApplicable",
+          "initiationInterval": "notApplicable"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pass2_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "pass1",
+        "label": "pass1",
+        "kind": "activity",
+        "F": "內部節點 A、B、C、D。i_ena = 1 時開始，第一次掃描 640×480 二值影像（8 連通），給每個前景像素一個暫時標籤（1–255，背景 = 0），並把等價對寫進 Pair List。\n掃完最後一個像素時，送出 pass1_done 和 pair_cnt。",
+        "I": [
+          "i_ena",
+          "i_pix"
+        ],
+        "O": [
+          "pass1_done",
+          "pair_cnt"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 307203,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G1"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "i_pix",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass1_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "Union-Find",
+        "label": "Union-Find",
+        "kind": "activity",
+        "F": "內部節點 E1–E4。pass1_done = 1 時開始，固定處理 255 對（k = 0 到 254，即 256 − 1 個背景），不管實際有幾對。每一對固定 257 cycle：\n1. 讀出 (pair_x, pair_y)。（E1，1 cycle）\n2. 同時找出兩者的根（E2 用 port A，E3 用 port B，固定 255 cycle）。\n3. 若 k < pair_cnt 而且兩個根不同，寫入 t(大的根) = 小的根。（E4，1 cycle）\nk ≥ pair_cnt 的格子是上一張圖的舊資料，照常跑完時間但不寫入。做完 255 對送出 uf_done。",
+        "I": [
+          "pass1_done",
+          "pair_cnt"
+        ],
+        "O": [
+          "uf_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 65535,
+          "initiationInterval": 257
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G2"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "pass1_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pair_cnt",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "uf_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "Flatten",
+        "label": "Flatten",
+        "kind": "activity",
+        "F": "uf_done = 1 時開始，把等價表每一格改成存放根標籤。位址 i 從 1 到 255，每一格：用 port A 讀出 t(i)，再讀出 t(t(i))，然後用 port B 把 t(t(i)) 寫回位址 i。每格 2 cycle，做完 i = 255 時送出 flat_done。\n因為每個標籤都指向不比自己大的標籤，而且從小位址往大位址做，所以 t(t(i)) 一定是根。",
+        "I": [
+          "uf_done"
+        ],
+        "O": [
+          "flat_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 511,
+          "initiationInterval": 2
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G3"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "uf_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "flat_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "pass2",
+        "label": "Pass2",
+        "kind": "activity",
+        "F": "內部節點 G、H。flat_done = 1 時開始，第二次掃描 Label Memory，把每個暫時標籤換成最終標籤，寫回同一個位址（原地寫回）。\n最後一個像素寫完時，送出 pass2_done。",
+        "I": [
+          "flat_done"
+        ],
+        "O": [
+          "pass2_done"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": 307202,
+          "initiationInterval": 1
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "hierarchical",
+          "childGraphId": "G4"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "flat_done",
+              "direction": "input",
+              "elementsPerTransaction": 1
+            },
+            {
+              "data": "pass2_done",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "start",
+        "label": "start",
+        "kind": "source",
+        "F": "Describe operation",
+        "I": [],
+        "O": [
+          "i_ena"
+        ],
+        "operation": {
+          "id": "custom",
+          "version": "1"
+        },
+        "params": {},
+        "timing": {
+          "clockDomain": null,
+          "latency": "unknown",
+          "initiationInterval": "unknown"
+        },
+        "refinable": false,
+        "expansion": {
+          "type": "unexpanded"
+        },
+        "inputAccess": [],
+        "execution": {
+          "backpressure": "unknown",
+          "rates": [
+            {
+              "data": "i_ena",
+              "direction": "output",
+              "elementsPerTransaction": 1
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "source": "start_mem",
+        "target": "pass1",
+        "payload": [
+          "i_pix"
+        ],
+        "description": "讀取圖像記憶體"
+      },
+      {
+        "id": "e2",
+        "source": "pass1",
+        "target": "Union-Find",
+        "payload": [
+          "pass1_done",
+          "pair_cnt"
+        ]
+      },
+      {
+        "id": "e3",
+        "source": "Union-Find",
+        "target": "Flatten",
+        "payload": [
+          "uf_done"
+        ]
+      },
+      {
+        "id": "e4",
+        "source": "Flatten",
+        "target": "pass2",
+        "payload": [
+          "flat_done"
+        ]
+      },
+      {
+        "id": "e5",
+        "source": "pass2",
+        "target": "end",
+        "payload": [
+          "pass2_done"
+        ]
+      }
+    ]
+  },
+  "positions": {
+    "pass1": {
+      "x": 90.19191744297753,
+      "y": 160.99072572254548
+    },
+    "end": {
+      "x": 830.1972479646751,
+      "y": 155.54824917111173
+    },
+    "Union-Find": {
+      "x": 269.18811135593546,
+      "y": 153.46581946187135
+    },
+    "v1": {
+      "x": -25.927248078572475,
+      "y": -47.48992234029333
+    },
+    "v2": {
+      "x": -22.440875450704993,
+      "y": 91.53380715013459
+    },
+    "v3": {
+      "x": -25.807386198413536,
+      "y": 229.6481579920134
+    },
+    "v4": {
+      "x": 141.5656889872013,
+      "y": 96.0831227323035
+    },
+    "v5": {
+      "x": 139.84617257347688,
+      "y": 229.95208986991148
+    },
+    "v6": {
+      "x": 445.0353596528963,
+      "y": 156.9564718515513
+    },
+    "Flatten": {
+      "x": 449.21465804295303,
+      "y": 154.88638925628322
+    },
+    "v7": {
+      "x": 438.9145520974126,
+      "y": 144.95358833937726
+    },
+    "v8": {
+      "x": 918.080425221649,
+      "y": 145.5194611143644
+    },
+    "v10": {
+      "x": 695.9908772389088,
+      "y": 187.35851964169981
+    },
+    "v11": {
+      "x": 701.9796230711743,
+      "y": 53.165701747649706
+    },
+    "v12": {
+      "x": 912.8197542381206,
+      "y": 167.64744071886545
+    },
+    "pass2": {
+      "x": 630.5163722573143,
+      "y": 153.67124208047696
+    },
+    "start_mem": {
+      "x": -97.25283711608465,
+      "y": 156.26715903036825
+    },
+    "start": {
+      "x": -239.44099804103507,
+      "y": 161.33215332253468
+    }
+  }
+}
